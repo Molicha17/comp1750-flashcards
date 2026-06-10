@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COMP1750 â Part B Concept Flashcards</title>
+<title>COMP1750 — Part B Concept Flashcards</title>
 <style>
   :root{
     color-scheme: light;
@@ -60,17 +60,17 @@
 </head>
 <body>
 <header>
-  <h1>COMP1750 â Part B Concept Flashcards</h1>
-  <p>Active recall practice for the conceptual short-answer questions (Weeks 1â12)</p>
+  <h1>COMP1750 — Part B Concept Flashcards</h1>
+  <p>Active recall practice for the conceptual short-answer questions (Weeks 1–12)</p>
 </header>
 <div class="wrap">
   <div class="controls">
     <select id="weekFilter" onchange="applyFilter()">
       <option value="all">All Weeks (49 cards)</option>
     </select>
-    <button id="priorityBtn" onclick="togglePriority()">â­ Priority Topics Only</button>
-    <button onclick="shuffleDeck()">ð Shuffle</button>
-    <button onclick="resetProgress()">âº Reset Progress</button>
+    <button id="priorityBtn" onclick="togglePriority()">⭐ Priority Topics Only</button>
+    <button onclick="shuffleDeck()">🔀 Shuffle</button>
+    <button onclick="resetProgress()">↺ Reset Progress</button>
     <div class="stats">
       <span class="stat know" id="knowCount">Know: 0</span>
       <span class="stat review" id="reviewCount">Review: 0</span>
@@ -96,59 +96,59 @@
     <button class="btn-know" onclick="mark('know')">Know It</button>
   </div>
   <div class="nav">
-    <button onclick="prevCard()">â Previous</button>
+    <button onclick="prevCard()">← Previous</button>
     <span class="progress" id="progress"></span>
-    <button onclick="nextCard()">Next â</button>
+    <button onclick="nextCard()">Next →</button>
   </div>
 </div>
-<footer>Tip: aim to get every card to "Know It" before your attempt â Part B rewards being able to explain concepts in your own words, not memorise verbatim.</footer>
+<footer>Tip: aim to get every card to "Know It" before your attempt — Part B rewards being able to explain concepts in your own words, not memorise verbatim.</footer>
 
 <script>
 const weeks = [
-"Week 1 â Five Components of IS",
-"Week 2 â Information & Business Processes",
-"Week 3 â Strategy & Value Chain",
-"Week 4 â Hardware, Software & Virtualisation",
-"Week 5 â Web Development & Accessibility",
-"Week 6 â Databases & DBMS",
-"Week 7 â Cloud Hosting",
-"Week 8 â CRM, ERP, EAI & Information Silos",
-"Week 9 â Business Intelligence",
-"Week 10 â Security Safeguards",
-"Week 11 â Outsourcing",
-"Week 12 â SDLC & Development Challenges",
+"Week 1 – Five Components of IS",
+"Week 2 – Information & Business Processes",
+"Week 3 – Strategy & Value Chain",
+"Week 4 – Hardware, Software & Virtualisation",
+"Week 5 – Web Development & Accessibility",
+"Week 6 – Databases & DBMS",
+"Week 7 – Cloud Hosting",
+"Week 8 – CRM, ERP, EAI & Information Silos",
+"Week 9 – Business Intelligence",
+"Week 10 – Security Safeguards",
+"Week 11 – Outsourcing",
+"Week 12 – SDLC & Development Challenges",
 ];
 
 const T = "TABLE";
 
 const cards = [
-// ââ Week 1 ââââââââââââââââââââââââââââââââââââââââââââââ
-{w:0, f:"What are the FIVE components of an Information System?", b:"Hardware, Software, Data, Procedures, People â IT (hardware+software+data) becomes an IS only once Procedures and People are added."},
+// ── Week 1 ──────────────────────────────────────────────
+{w:0, f:"What are the FIVE components of an Information System?", b:"Hardware, Software, Data, Procedures, People — IT (hardware+software+data) becomes an IS only once Procedures and People are added."},
 {w:0, f:"Define each of the five IS components in one line.", b:`<table class="data-table"><tr><th>Component</th><th>Definition</th></tr>
 <tr><td>Hardware</td><td>Physical devices: input, process, output, storage</td></tr>
 <tr><td>Software</td><td>Programs/instructions that direct hardware</td></tr>
 <tr><td>Data</td><td>Facts and figures recorded and processed</td></tr>
 <tr><td>Procedures</td><td>Instructions for people using the system</td></tr>
 <tr><td>People</td><td>Users and IS professionals</td></tr></table>`},
-{w:0, f:"What's the difference between IT and IS?", b:"IT = hardware + software + data (the technology itself). IS = IT PLUS procedures and people â only once procedures and people are added does the technology produce useful information."},
-{w:0, f:"Name the four 'marketable skills' from studying IS.", b:"1. Abstract reasoning â building/using models. 2. Systems thinking â understanding how a part affects the whole. 3. Collaboration â working with others, giving/receiving feedback. 4. Ability to experiment â try, learn from failure, refine."},
+{w:0, f:"What's the difference between IT and IS?", b:"IT = hardware + software + data (the technology itself). IS = IT PLUS procedures and people — only once procedures and people are added does the technology produce useful information."},
+{w:0, f:"Name the four 'marketable skills' from studying IS.", b:"1. Abstract reasoning — building/using models. 2. Systems thinking — understanding how a part affects the whole. 3. Collaboration — working with others, giving/receiving feedback. 4. Ability to experiment — try, learn from failure, refine."},
 
-// ââ Week 2 ââââââââââââââââââââââââââââââââââââââââââââââ
+// ── Week 2 ──────────────────────────────────────────────
 {w:1, f:"List the FIVE characteristics of good information.", b:"Accurate, Timely, Relevant, Just Barely Sufficient, Worth the Cost."},
-{w:1, f:"What happens if information is not 'Just Barely Sufficient'?", b:"Information overload â too much detail slows down decision-making and obscures what's relevant."},
+{w:1, f:"What happens if information is not 'Just Barely Sufficient'?", b:"Information overload — too much detail slows down decision-making and obscures what's relevant."},
 {w:1, p:1, f:"Define 'business process' and its five components.", b:"A network of activities, roles, resources, and information flows that work together to accomplish a business function. Components: Activity, Role, Sequence flow, Data flow, Repository."},
 {w:1, p:1, f:"What is BPMN and what do swim lanes / gateways represent?", b:"BPMN = Business Process Modeling Notation, a standard graphical notation for documenting business processes. Swim lanes = roles/who does what; Gateways (diamonds) = decision points; Activities (rounded rectangles) = tasks; Data objects/repositories = documents/databases."},
 {w:1, p:1, f:"Distinguish process EFFICIENCY from process EFFECTIVENESS.", b:"Efficiency = ratio of benefits to costs (doing it cheaper/faster). Effectiveness = how well the process achieves the organisation's strategy/goals, regardless of cost."},
 
-// ââ Week 3 ââââââââââââââââââââââââââââââââââââââââââââââ
+// ── Week 3 ──────────────────────────────────────────────
 {w:2, p:1, f:"Name Porter's Five Forces.", b:"1. Rivalry among existing competitors. 2. Threat of new entrants. 3. Threat of substitute products. 4. Bargaining power of customers. 5. Bargaining power of suppliers."},
 {w:2, p:1, f:"Name Porter's FOUR competitive strategies.", b:"Cost Leadership (industry-wide, lowest cost), Differentiation (industry-wide, unique), Cost Focus (niche, lowest cost), Differentiation Focus (niche, unique)."},
-{w:2, f:"List the value chain's 5 PRIMARY and 4 SUPPORT activities.", b:"Primary: Inbound logistics, Operations, Outbound logistics, Marketing & Sales, Service. Support: Firm infrastructure, HR, Technology development, Procurement."},
+{w:2, f:"List the value chain's 5 PRIMARY and 4 SUPPORT activities.", b:"Primary: Inbound logistics, Operations,Outbound logistics, Marketing & Sales, Service. Support: Firm infrastructure, HR, Technology development, Procurement."},
 {w:2, f:"What is 'margin' in the value chain, and how can it be increased?", b:"Margin = value created by an activity minus the cost of performing it. Increase margin by (a) increasing value (e.g. loyalty app/CRM) or (b) decreasing cost (e.g. POS/inventory system reducing waste)."},
 
-// ââ Week 4 ââââââââââââââââââââââââââââââââââââââââââââââ
-{w:3, f:"Thin-client vs thick-client: define and give one advantage of each.", b:"Thick-client: native app installed on a device â fast, works offline, but OS-dependent and harder to update. Thin-client: runs in browser â accessible anywhere, easy central updates, but needs internet."},
-{w:3, f:"Open source vs proprietary software â key differences?", b:`<table class="data-table"><tr><th>Aspect</th><th>Open Source</th><th>Proprietary</th></tr>
+// ── Week 4 ──────────────────────────────────────────────
+{w:3, f:"Thin-client vs thick-client: define and give one advantage of each.", b:"Thick-client: native app installed on a device — fast, works offline, but OS-dependent and harder to update. Thin-client: runs in browser — accessible anywhere, easy central updates, but needs internet."},
+{w:3, f:"Open source vs proprietary software — key differences?", b:`<table class="data-table"><tr><th>Aspect</th><th>Open Source</th><th>Proprietary</th></tr>
 <tr><td>Cost</td><td>Usually free</td><td>Licence fee</td></tr>
 <tr><td>Source code</td><td>Visible/modifiable</td><td>Hidden, vendor-controlled</td></tr>
 <tr><td>Support</td><td>Community-based</td><td>Formal vendor support</td></tr>
@@ -156,23 +156,23 @@ const cards = [
 {w:3, f:"Name the THREE types of virtualisation.", b:"PC virtualisation (one PC runs multiple OS as VMs), Server virtualisation (one server hosts multiple virtual servers), Desktop virtualisation (desktop hosted remotely, accessed via thin client)."},
 {w:3, f:"Name the four categories of hardware devices, with examples.", b:"Input (keyboard, mouse, scanner), Output (monitor, printer, speakers), Processing (CPU, GPU), Storage (SSD, HDD, cloud storage)."},
 
-// ââ Week 5 ââââââââââââââââââââââââââââââââââââââââââââââ
+// ── Week 5 ──────────────────────────────────────────────
 {w:4, p:1, f:"What are the roles of HTML, CSS, and JavaScript?", b:"HTML = structure/content. CSS = presentation/layout. JavaScript = behaviour/interactivity. W3C = sets standards (e.g. WCAG accessibility) for consistency across browsers."},
-{w:4, f:"Break down a URL into its components (e.g. https://www.mq.edu.au/study).", b:"Scheme/Protocol (https â how data is transferred), Host/domain (www.mq.edu.au â the server), Path (/study â the specific resource on the server)."},
-{w:4, f:"Client-side vs server-side development?", b:"Client-side (front-end): code runs in the browser â HTML/CSS/JS controlling what the user sees/does. Server-side (back-end): code runs on the server â handles logic, processing, database access."},
+{w:4, f:"Break down a URL into its components (e.g. https://www.mq.edu.au/study).", b:"Scheme/Protocol (https — how data is transferred), Host/domain (www.mq.edu.au — the server), Path (/study — the specific resource on the server)."},
+{w:4, f:"Client-side vs server-side development?", b:"Client-side (front-end): code runs in the browser — HTML/CSS/JS controlling what the user sees/does. Server-side (back-end): code runs on the server — handles logic, processing, database access."},
 {w:4, p:1, f:"Name FOUR web accessibility practices and what each addresses.", b:`<table class="data-table"><tr><th>Practice</th><th>Addresses</th></tr>
-<tr><td>Alt text for images</td><td>Screen reader users</td></tr>
-<tr><td>Heading hierarchy (h1âh6)</td><td>Logical navigation/structure</td></tr>
+<tr><td>Alt text for images</td><td>Screen reader users</s�d></tr>
+<tr><td>Heading hierarchy (h1–h6)</td><td>Logical navigation/structure</td></tr>
 <tr><td>Labelled form fields</td><td>Screen readers filling forms</td></tr>
 <tr><td>Keyboard navigation</td><td>Users without a mouse</td></tr></table>`},
 
-// ââ Week 6 ââââââââââââââââââââââââââââââââââââââââââââââ
-{w:5, p:1, f:"Database vs DBMS â what's the difference?", b:"Database = a self-describing collection of integrated records/tables. DBMS = software used to create, process, and administer the database (e.g. MySQL, Access)."},
+// ── Week 6 ──────────────────────────────────────────────
+{w:5, p:1, f:"Database vs DBMS — what's the difference?", b:"Database = a self-describing collection of integrated records/tables. DBMS = software used to create, process, and administer the database (e.g. MySQL, Access)."},
 {w:5, p:1, f:"Define Primary Key, Foreign Key, and Referential Integrity.", b:"PK: field that uniquely identifies each row in a table. FK: field referencing the PK of another table, creating a relationship. Referential integrity: every FK value must match an existing PK in the related table (or be null)."},
-{w:5, p:1, f:"SQL (relational) vs NoSQL â when would you choose NoSQL?", b:"Relational: fixed tables/schema, vertical scaling, best for structured data needing ACID. NoSQL: flexible/no fixed schema, horizontal scaling â choose it for very large, fast-growing, unstructured/semi-structured data (e.g. social media, sensor data)."},
+{w:5, p:1, f:"SQL (relational) vs NoSQL — when would you choose NoSQL?", b:"Relational: fixed tables/schema, vertical scaling, best for structured data needing ACID. NoSQL: flexible/no fixed schema, horizontal scaling — choose it for very large, fast-growing, unstructured/semi-structured data (e.g. social media, sensor data)."},
 {w:5, p:1, f:"What does ACID stand for in database transactions?", b:"Atomicity (all-or-nothing), Consistency (valid state to valid state), Isolation (concurrent transactions don't see incomplete changes), Durability (once committed, survives a crash). Classic example: bank transfer between two accounts."},
 
-// ââ Week 7 ââââââââââââââââââââââââââââââââââââââââââââââ
+// ── Week 7 ──────────────────────────────────────────────
 {w:6, f:"Define IaaS, PaaS, SaaS with an example each.", b:"IaaS: hardware/storage/network (e.g. Amazon EC2). PaaS: hardware+OS+middleware, you add apps (e.g. Azure). SaaS: complete application over the internet (e.g. Google Drive, Office 365)."},
 {w:6, f:"Give 3 advantages and 3 disadvantages of cloud hosting vs in-house.", b:"Advantages: no hardware to buy/maintain, elasticity (auto-scales with demand), economies of scale (cheaper per unit). Disadvantages: less control over data/security, depends on internet connectivity, regulatory/legal constraints (data location)."},
 {w:6, f:"Define VPN, private cloud, VPC, and CDN.", b:`<table class="data-table"><tr><th>Term</th><th>Definition</th></tr>
@@ -182,42 +182,42 @@ const cards = [
 <tr><td>CDN</td><td>Network of servers caching content closer to users</td></tr></table>`},
 {w:6, f:"What is 'elasticity' in cloud computing, and how does it differ from 'more capacity'?", b:"Elasticity = cloud resources automatically expand/shrink with demand, so you only pay for what you use. 'More capacity' = fixed resources paid for upfront whether used or not. Elasticity avoids both under- and over-provisioning."},
 
-// ââ Week 8 ââââââââââââââââââââââââââââââââââââââââââââââ
+// ── Week 8 ──────────────────────────────────────────────
 {w:7, f:"What is an information silo and why is it a problem?", b:"An IS that serves one department and doesn't share data with others. Problems: duplicated data, inconsistencies, inefficiency, poor cross-department decisions."},
 {w:7, f:"How do CRM, ERP, and EAI each address the information silo problem?", b:"CRM: integrates customer-facing data across the customer life cycle. ERP: consolidates ALL business functions into one platform (eliminates silos org-wide). EAI: middleware connecting existing legacy systems without replacing them (cheaper, gradual)."},
-{w:7, p:1, f:"Name the FOUR phases of the customer life cycle (CRM).", b:"1. Marketing â generate interest. 2. Customer Acquisition â convert prospects to customers. 3. Relationship Management â maintain/grow relationship. 4. Loss/Churn â identify at-risk customers and try to win them back."},
+{w:7, p:1, f:"Name the FOUR phases of the customer life cycle (CRM).", b:"1. Marketing — generate interest. 2. Customer Acquisition — convert prospects to customers. 3. Relationship Management — maintain/grow relationship. 4. Loss/Churn — identify at-risk customers and try to win them back."},
 {w:7, f:"What is 'social capital' and how does CRM help build it?", b:"Social capital = value from relationships (number, strength, resources of those relationships) that produces marketplace benefits. CRM stores interaction history to strengthen relationships, identify high-value customers, and enable targeted marketing/loyalty programs."},
 
-// ââ Week 9 ââââââââââââââââââââââââââââââââââââââââââââââ
-{w:8, f:"Name the THREE primary activities in the BI process.", b:"1. Acquire â obtain & cleanse data into a data warehouse. 2. Analyse â reporting analysis, data mining, or Big Data techniques. 3. Publish â deliver via dashboards, reports, alerts."},
-{w:8, f:"Reporting analysis vs data mining â what's the difference?", b:"Reporting analysis: sorting, grouping, filtering structured data to produce standard/exception reports. Data mining: applies statistical techniques (regression, clustering) to find non-obvious patterns for classification/prediction."},
+// ── Week 9 ──────────────────────────────────────────────
+{w:8, f:"Name the THREE primary activities in the BI process.", b:"1. Acquire — obtain & cleanse data into a data warehouse. 2. Analyse — reporting analysis, data mining, or Big Data techniques. 3. Publish — deliver via dashboards, reports, alerts."},
+{w:8, f:"Reporting analysis vs data mining — what's the difference?", b:"Reporting analysis: sorting, grouping, filtering structured data to produce standard/exception reports. Data mining: applies statistical techniques (regression, clustering) to find non-obvious patterns for classification/prediction."},
 {w:8, f:"What are the THREE Vs of Big Data?", b:"Volume (huge amounts of data), Velocity (generated/processed rapidly), Variety (structured + unstructured: text, video, logs). Often requires Hadoop/MapReduce."},
-{w:8, f:"Data warehouse vs operational database â key differences?", b:`<table class="data-table"><tr><th>Aspect</th><th>Operational DB</th><th>Data Warehouse</th></tr>
+{w:8, f:"Data warehouse vs operational database — key differences?", b:`<table class="data-table"><tr><th>Aspect</th><th>Operational DB</th><th>Data Warehouse</th></tr>
 <tr><td>Purpose</td><td>Day-to-day transactions</td><td>Analysis/decision-making</td></tr>
 <tr><td>Scope</td><td>Current, one system</td><td>Historical, org-wide</td></tr>
 <tr><td>Updates</td><td>Real-time</td><td>Periodic batch loads</td></tr></table>`},
 
-// ââ Week 10 ââââââââââââââââââââââââââââââââââââââââââââââ
+// ── Week 10 ──────────────────────────────────────────────
 {w:9, p:1, f:"Name the THREE categories of security safeguards with one example each.", b:"Technical (firewalls, encryption, antivirus), Data (access permissions, backups, encryption at rest), Human (strong passwords, security training, removing unused accounts)."},
-{w:9, p:1, f:"What is the OVERALL GOAL of information systems security?", b:"To achieve an appropriate trade-off between the risk of loss and the cost of safeguards â not to eliminate all risk (impossible/too expensive), but to manage it proportionally."},
-{w:9, p:1, f:"What is phishing, and which safeguard category best defends against it?", b:"Phishing = a deceptive email/message pretending to be trustworthy, trying to get the victim to reveal sensitive data (e.g. passwords). Best defence: human safeguards â security awareness training."},
+{w:9, p:1, f:"What is the OVERALL GOAL of information systems security?", b:"To achieve an appropriate trade-off between the risk of loss and the cost of safeguards — not to eliminate all risk (impossible/too expensive), but to manage it proportionally."},
+{w:9, p:1, f:"What is phishing, and which safeguard category best defends against it?", b:"Phishing = a deceptive email/message pretending to be trustworthy, trying to get the victim to reveal sensitive data (e.g. passwords). Best defence: human safeguards — security awareness training."},
 {w:9, p:1, f:"What is a SQL injection attack and how can it be prevented?", b:"Attacker enters malicious SQL code into an input field (e.g. login form); if not validated, the database executes it (e.g. ' OR '1'='1 to bypass login). Prevention: parameterised queries (prepared statements) + input validation."},
 
-// ââ Week 11 ââââââââââââââââââââââââââââââââââââââââââââââ
+// ── Week 11 ──────────────────────────────────────────────
 {w:10, p:1, f:"Define outsourcing, and list 3 advantages and 3 disadvantages.", b:"Outsourcing = hiring another organisation to perform IS services or other business activities. Advantages: cost savings, access to specialised expertise, reduced management burden. Disadvantages: loss of control, vendor lock-in, long-term costs may exceed savings."},
 {w:10, p:1, f:"When should an organisation be CAUTIOUS about outsourcing?", b:"When the activity is core to competitive advantage; involves sensitive/classified data; the org can't monitor vendor performance; or it's a customer-facing process where quality is critical."},
-{w:10, p:1, f:"Explain \"your back room is someone else's front room.\"", b:"A low-priority/background activity for you may be the core, primary business of a specialist provider â they can do it more efficiently and to a higher standard because it's their main focus (specialisation, economies of scale)."},
+{w:10, p:1, f:"Explain \"your back room is someone else's front room.\"", b:"A low-priority/background activity for you may be the core, primary business of a specialist provider — they can do it more efficiently and to a higher standard because it's their main focus (specialisation, economies of scale)."},
 {w:10, p:1, f:"Name three types of activities organisations commonly outsource.", b:"IT/IS functions (e.g. website development), Business processes (e.g. payroll), Manufacturing/production (e.g. overseas factories)."},
 
-// ââ Week 12 ââââââââââââââââââââââââââââââââââââââââââââââ
+// ── Week 12 ──────────────────────────────────────────────
 {w:11, p:1, f:"Name the FIVE phases of the SDLC.", b:"1. System Definition (feasibility), 2. Requirements Analysis, 3. Component Design, 4. Implementation (build/test/convert), 5. Maintenance."},
 {w:11, p:1, f:"Name the FOUR system conversion approaches with one pro/con each.", b:`<table class="data-table"><tr><th>Approach</th><th>Pro</th><th>Con</th></tr>
 <tr><td>Pilot</td><td>Limits risk to one area</td><td>Slower full rollout</td></tr>
 <tr><td>Phased</td><td>Controlled, fix issues per stage</td><td>Long transition period</td></tr>
-<tr><td>Parallel</td><td>Very safe â old system as backup</td><td>Expensive (run both)</td></tr>
+<tr><td>Parallel</td><td>Very safe — old system as backup</td><td>Expensive (run both)</td></tr>
 <tr><td>Plunge (direct)</td><td>Fast, low cost</td><td>Highest risk if it fails</td></tr></table>`},
-{w:11, f:"What does Brooks' Law state, and why does it matter?", b:"\"Adding more people to a late project makes the project later.\" Veteran staff must train newcomers, reducing their own productivity â so the instinctive fix (add people) can worsen delays."},
-{w:11, f:"Name FOUR major challenges in systems development.", b:"1. Difficulty of requirements determination. 2. Changing requirements (scope creep). 3. Scheduling/budgeting difficulties (often 200â300% over). 4. Changing technology making the system outdated mid-build."},
+{w:11, f:"What does Brooks' Law state, and why does it matter?", b:"\"Adding more people to a late project makes the project later.\" Veteran staff must train newcomers, reducing their own productivity — so the instinctive fix (add people) can worsen delays."},
+{w:11, f:"Name FOUR major challenges in systems development.", b:"1. Difficulty of requirements determination. 2. Changing requirements (scope creep). 3. Scheduling/budgeting difficulties (often 200–300% over). 4. Changing technology making the system outdated mid-build."},
 ];
 
 let order = cards.map((_,i)=>i);
@@ -274,7 +274,7 @@ function render(){
     return;
   }
   const c = cards[order[idx]];
-  document.getElementById('tagFront').textContent = c.p ? "â­ TERM / QUESTION (Priority Topic)" : "TERM / QUESTION";
+  document.getElementById('tagFront').textContent = c.p ? "⭐ TERM / QUESTION (Priority Topic)" : "TERM / QUESTION";
   document.getElementById('front').innerHTML = c.f;
   document.getElementById('back').innerHTML = c.b;
   document.getElementById('weekLabel').textContent = weeks[c.w];
